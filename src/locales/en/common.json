@@ -5,8 +5,9 @@
     "projects": "Projects",
     "dashboards": "BI Dashboards",
     "resume": "Hire me",
-    "downloadEN": "Download Resume(EN)",
+    "downloadEN": "Download Resume (EN)",
     "downloadPT": "Download Resume (PT)",
+    "downloadES": "Download Resume (ES)",
     "hireMe": "Hire me",
     "language": "Language",
     "english": "English",
@@ -24,6 +25,11 @@
     ],
     "ctaHire": "Hire me",
     "ctaResume": "View resume"
+  },
+  "menu": {
+    "hint": "select a section",
+    "resume": "download resume",
+    "close": "esc"
   },
   "sections": {
     "skills": "Skills",

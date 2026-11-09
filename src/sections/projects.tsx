@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import {
         Carousel,
         CarouselContent,
@@ -6,6 +5,7 @@ import {
     } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
 import { useTranslation } from 'react-i18next';
+import { TerminalPrompt, TerminalWindow } from '../components/terminal-window';
 
 export const Projects = () => {
     const { t } = useTranslation();
@@ -51,34 +51,35 @@ export const Projects = () => {
     ];
 
     return (
-        <section id="projects" className="mx-auto max-w-[1400px] px-2 py-12 lg:px-4">
-            <p className="mb-8 text-center text-xs uppercase tracking-[0.34em] text-accent">{t('sections.caseStudies')}</p>
+        <section className="flex flex-col gap-6">
+            <TerminalPrompt command="ls ./case-studies" note={`${allProjects.length} found`} />
 
-            <div className="grid grid-cols-1 gap-6 items-stretch lg:grid-cols-3">
-                {allProjects.map((p) => (
-                    <div key={p.title} className="terminal-panel box-border flex w-full flex-col gap-5 overflow-hidden p-5 md:p-6">
-                        <div className="flex flex-col gap-2">
-                            <h2 className="text-2xl font-semibold text-foreground">{p.title}</h2>
+            {allProjects.map((p, idx) => (
+                <TerminalWindow
+                    key={p.title}
+                    title={p.title}
+                    meta={`0${idx + 1} / 0${allProjects.length}`}
+                    delay={120 + idx * 110}
+                >
+                    <div className="grid gap-5 md:grid-cols-2 md:items-center">
+                        <div className={"flex flex-col gap-4" + (idx % 2 ? " md:order-2" : "")}>
                             <div className="flex flex-wrap gap-2">
                                 {p.tags.map(tag => (
-                                    <span key={tag} className="border border-border bg-secondary px-3 py-1 text-xs text-foreground/90">
-                                        {tag}
-                                    </span>
+                                    <span key={tag} className="retro-pill text-xs">{tag}</span>
                                 ))}
                             </div>
-                            <Separator className="bg-border" />
-                            <p className="text-sm leading-7 text-foreground/84">{p.description}</p>
+                            <p className="text-sm leading-7 text-foreground/85">{p.description}</p>
                         </div>
-                        <div className="mt-auto">
+                        <div className={idx % 2 ? "md:order-1" : ""}>
                             <Carousel plugins={[Autoplay({ delay: 2500 })]}>
                                 <CarouselContent>
-                                    {p.images.map((img) => (
+                                    {p.images.map((img, imgIdx) => (
                                         <CarouselItem key={img.src}>
                                             <img
                                                 src={img.src}
                                                 alt={img.alt}
-                                                loading="lazy"
-                                                className="aspect-[16/10] h-full w-full border border-border object-cover"
+                                                loading={imgIdx === 0 ? "eager" : "lazy"}
+                                                className="aspect-[16/10] w-full border border-border object-cover"
                                             />
                                         </CarouselItem>
                                     ))}
@@ -86,8 +87,8 @@ export const Projects = () => {
                             </Carousel>
                         </div>
                     </div>
-                ))}
-            </div>
+                </TerminalWindow>
+            ))}
         </section>
     );
 }

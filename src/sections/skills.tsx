@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { TerminalPrompt, TerminalWindow } from '../components/terminal-window';
 
 const categories = [
     {
@@ -11,33 +11,26 @@ const categories = [
     },
     {
         label: "Tools & Practices",
-        items: ["Git", "REST APIs", "Render", "n8n", "Agile / Scrum", "English C1"],
+        items: ["Git", "REST APIs", "Render", "n8n", "Agile / Scrum", "English C1", "Spanish B1"],
     },
 ];
 
 export const Skills = () => {
-    const { t } = useTranslation();
-
     return (
-        <div className="terminal-panel p-6 flex flex-col gap-5">
-            <p className="text-xs text-accent uppercase tracking-[0.3em]">{t('sections.skills')}</p>
-            <div className="flex flex-col gap-4">
-                {categories.map((cat) => (
-                    <div key={cat.label} className="flex flex-col gap-2">
-                        <p className="text-xs text-primary/80 uppercase tracking-[0.22em]">{cat.label}</p>
+        <section className="flex flex-col gap-6">
+            <TerminalPrompt command="ls ./skills" note={`${categories.length} categories`} />
+
+            <div className="grid items-start gap-6 md:grid-cols-3">
+                {categories.map((cat, idx) => (
+                    <TerminalWindow key={cat.label} title={cat.label} meta={`[${cat.items.length}]`} delay={120 + idx * 110}>
                         <div className="flex flex-wrap gap-2">
                             {cat.items.map(item => (
-                                <span
-                                    key={item}
-                                    className="whitespace-nowrap border border-border bg-secondary px-3 py-1 text-sm text-foreground"
-                                >
-                                    {item}
-                                </span>
+                                <span key={item} className="retro-pill whitespace-nowrap">{item}</span>
                             ))}
                         </div>
-                    </div>
+                    </TerminalWindow>
                 ))}
             </div>
-        </div>
+        </section>
     );
 }

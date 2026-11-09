@@ -58,7 +58,7 @@ export const ResumePDF_PT: React.FC<{ updated?: string }> = ({ updated = "Nov 20
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Habilidades</Text>
         <View style={styles.tagRow}>
-          {["React","TypeScript","Node.js","Express","SQL","Power BI","Google Cloud APIs","n8n","Git","APIs REST","UI/UX","Agile"].map(t => (
+          {["React","TypeScript","Node.js","Express","SQL","Power BI","Google Cloud APIs","n8n","Git","APIs REST","UI/UX","Agile","Inglês C1","Espanhol B1"].map(t => (
             <Text key={t} style={styles.tag}>{t}</Text>
           ))}
         </View>

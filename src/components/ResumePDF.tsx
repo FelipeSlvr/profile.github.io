@@ -86,6 +86,8 @@ export const ResumePDF: React.FC<Props> = ({ updated = "Nov 2025" }) => (
             "REST APIs",
             "UI/UX",
             "Agile",
+            "English C1",
+            "Spanish B1",
           ].map((t) => (
             <Text key={t} style={styles.tag}>{t}</Text>
           ))}
